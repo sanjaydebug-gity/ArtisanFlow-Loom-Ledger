@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import { authenticator } from 'otplib';
 import { z } from 'zod';
 import { AuditLogModel, OtpModel, PasskeyModel, RoleModel, SessionModel, UserModel } from '../../db/models/index.js';
-import { getEnv } from '../../config/env.js';
+import { getAuthCookieOptions, getEnv } from '../../config/env.js';
 import {
   requireAuth,
   signAccessToken,
@@ -30,23 +30,9 @@ import { DEFAULT_ROLE_PERMISSIONS } from '../../middleware/rbac.js';
 export const authRouter = Router();
 
 function setAuthCookies(res: Response, accessToken: string, refreshToken: string) {
-  const env = getEnv();
-  const isProd = env.NODE_ENV === 'production';
-  const base = {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: 'strict' as const,
-    path: '/',
-  };
-  res.cookie('af_access', accessToken, { ...base, maxAge: 15 * 60 * 1000 });
-  res.cookie('af_refresh', refreshToken, { ...base, maxAge: 30 * 24 * 60 * 60 * 1000 });
-  res.cookie('af_csrf', crypto.randomBytes(16).toString('hex'), {
-    httpOnly: false,
-    secure: isProd,
-    sameSite: 'strict',
-    path: '/',
-    maxAge: 30 * 24 * 60 * 60 * 1000,
-  });
+  res.cookie('af_access', accessToken, getAuthCookieOptions(15 * 60 * 1000, true));
+  res.cookie('af_refresh', refreshToken, getAuthCookieOptions(30 * 24 * 60 * 60 * 1000, true));
+  res.cookie('af_csrf', crypto.randomBytes(16).toString('hex'), getAuthCookieOptions(30 * 24 * 60 * 60 * 1000, false));
 }
 
 async function issueSessionAndCookies(

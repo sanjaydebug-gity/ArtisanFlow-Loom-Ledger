@@ -5,6 +5,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(5001),
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
+  RENDER_EXTERNAL_URL: z.string().optional().default(''),
+  COOKIE_SAMESITE: z.enum(['strict', 'lax', 'none']).optional(),
   MONGODB_URI: z.string().default(''),
   MONGODB_DB_NAME: z.string().default('artisanflow'),
   JWT_ACCESS_SECRET: z.string().min(16).default('artisanflow_test_access_secret_min_32_chars_123456'),
@@ -43,13 +45,28 @@ export function maskMongoUri(uri: string): string {
   return uri.replace(/(mongodb(?:\+srv)?:\/\/)([^@]+)@/, '$1***:***@');
 }
 
-/** Determine whether a request Origin is permitted by CLIENT_ORIGIN (or localhost in non-production). */
+/** Shared auth cookie options supporting both local dev and Render production hosting. */
+export function getAuthCookieOptions(maxAgeMs: number, httpOnly = true) {
+  const env = getEnv();
+  const isProd = env.NODE_ENV === 'production';
+  const sameSite = env.COOKIE_SAMESITE ?? (isProd ? 'lax' : 'strict');
+  return {
+    httpOnly,
+    secure: isProd || sameSite === 'none',
+    sameSite,
+    path: '/',
+    maxAge: maxAgeMs,
+  } as const;
+}
+
+/** Determine whether a request Origin is permitted by CLIENT_ORIGIN, RENDER_EXTERNAL_URL, or localhost in dev. */
 export function isCorsOriginAllowed(origin: string | undefined): boolean {
   if (!origin) return true;
   const env = getEnv();
-  const configured = env.CLIENT_ORIGIN.split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
+  const configured = [
+    ...env.CLIENT_ORIGIN.split(',').map((o) => o.trim()),
+    env.RENDER_EXTERNAL_URL.trim(),
+  ].filter(Boolean);
   if (configured.includes(origin)) return true;
   if (env.NODE_ENV !== 'production') {
     return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);

@@ -13,7 +13,7 @@ import {
   WorkLogModel,
   WorkshopModel,
 } from '../../db/models/index.js';
-import { getEnv } from '../../config/env.js';
+import { getAuthCookieOptions } from '../../config/env.js';
 import { requireAuth, signAccessToken } from '../../middleware/auth.js';
 import { checkRoleHasPermission, requirePermission } from '../../middleware/rbac.js';
 import { assertRecordClusterAccess, buildClusterQuery, clusterScope } from '../../middleware/clusterScope.js';
@@ -101,13 +101,7 @@ clustersRouter.post(
         impersonatorId: req.user!.impersonatorId,
         sessionId: req.user!.sessionId,
       });
-      res.cookie('af_access', newAccess, {
-        httpOnly: true,
-        secure: getEnv().NODE_ENV === 'production',
-        sameSite: 'strict',
-        path: '/',
-        maxAge: 15 * 60 * 1000,
-      });
+      res.cookie('af_access', newAccess, getAuthCookieOptions(15 * 60 * 1000, true));
 
       return sendSuccess(res, created.toObject(), undefined, 201);
     } catch (err) {

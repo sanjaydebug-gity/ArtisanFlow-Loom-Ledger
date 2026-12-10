@@ -22,8 +22,9 @@ export class ApiClientError extends Error {
 }
 
 export function getApiBaseUrl(): string {
+  const defaultMode = import.meta.env.PROD ? 'live' : 'mock';
   const mode =
-    import.meta.env.MODE === 'test' ? 'mock' : import.meta.env.VITE_API_MODE || 'mock';
+    import.meta.env.MODE === 'test' ? 'mock' : import.meta.env.VITE_API_MODE || defaultMode;
   if (mode === 'live') {
     return (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
   }

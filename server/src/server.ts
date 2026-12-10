@@ -17,8 +17,8 @@ async function main() {
   attachSockets(server);
   startScheduledJobs();
 
-  server.listen(env.PORT, () => {
-    logger.info(`ArtisanFlow API listening on http://localhost:${env.PORT} (Swagger: /api/docs)`);
+  server.listen(env.PORT, '0.0.0.0', () => {
+    logger.info(`ArtisanFlow API listening on http://0.0.0.0:${env.PORT} (Swagger: /api/docs)`);
   });
 }
 

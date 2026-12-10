@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -28,17 +29,38 @@ export function getSwaggerSpec() {
         version: '1.0.0',
         description: 'REST API for ArtisanFlow Village Artisan Cluster ERP (/api/v1)',
       },
-      servers: [{ url: 'http://localhost:5001' }],
+      servers: [{ url: '/api/v1' }],
     },
     apis: ['./src/modules/**/*.ts'],
   });
+}
+
+function resolveWebDistDir(): string | null {
+  const candidates = [
+    path.resolve(process.cwd(), 'apps/web/dist'),
+    path.resolve(process.cwd(), '../apps/web/dist'),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) {
+      return dir;
+    }
+  }
+  return null;
 }
 
 export function createApp() {
   const env = getEnv();
   const app = express();
 
-  app.use(helmet());
+  // Required behind Render / reverse proxies for express-rate-limit & secure cookies
+  app.set('trust proxy', 1);
+
+  app.use(
+    helmet({
+      contentSecurityPolicy: false,
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  );
   app.use(
     cors({
       origin: corsOriginCallback,
@@ -69,6 +91,26 @@ export function createApp() {
   app.use('/api/v1', crmCatalogSalesRouter);
   app.use('/api/v1', qualityPayrollFinanceRouter);
   app.use('/api/v1', platformRouter);
+
+  const webDistDir = resolveWebDistDir();
+  if (webDistDir && env.NODE_ENV === 'production') {
+    app.use(express.static(webDistDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+        return next();
+      }
+      return res.sendFile(path.join(webDistDir, 'index.html'));
+    });
+  } else {
+    app.get('/', (_req, res) => {
+      res.json({
+        success: true,
+        data: { status: 'ok', service: 'ArtisanFlow ERP API', health: '/api/v1/system/health', docs: '/api/docs' },
+        meta: null,
+        error: null,
+      });
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

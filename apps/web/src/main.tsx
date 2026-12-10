@@ -9,7 +9,7 @@ async function bootstrap() {
   const initialLocale = useUiStore.getState().locale;
   initI18n(initialLocale);
 
-  const apiMode = import.meta.env.VITE_API_MODE || 'mock';
+  const apiMode = import.meta.env.VITE_API_MODE || (import.meta.env.PROD ? 'live' : 'mock');
   if (apiMode === 'mock') {
     const { worker } = await import('@/mocks/browser');
     await worker.start({
