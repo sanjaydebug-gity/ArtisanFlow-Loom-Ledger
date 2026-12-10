@@ -1,0 +1,161 @@
+:root,
+[data-theme='light'] {
+  --bg-canvas: #fbf7f0;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f4eee3;
+
+  --color-primary: #2e3a8c;
+  --color-primary-hover: #243075;
+  --color-primary-fg: #ffffff;
+
+  --color-secondary: #b5532e;
+  --color-secondary-hover: #974324;
+  --color-secondary-fg: #ffffff;
+
+  --color-accent: #e0a526;
+  --color-accent-fg: #1f1b16;
+
+  --color-success: #3d7a4a;
+  --color-success-soft: #e6f2e8;
+  --color-success-fg: #244d2d;
+
+  --color-warning: #c98a12;
+  --color-warning-soft: #fbf1d9;
+  --color-warning-fg: #6b4704;
+
+  --color-danger: #b3262e;
+  --color-danger-soft: #fbe8e9;
+  --color-danger-fg: #7a141a;
+
+  --text-primary: #1f1b16;
+  --text-secondary: #5c544a;
+  --border-color: #e6ded0;
+
+  --weave-opacity: 0.045;
+  --ring-focus: #2e3a8c;
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #141628;
+  --bg-surface: #1c2038;
+  --bg-surface-alt: #252a47;
+
+  --color-primary: #8492f0;
+  --color-primary-hover: #9aa6f5;
+  --color-primary-fg: #101326;
+
+  --color-secondary: #e58560;
+  --color-secondary-hover: #ee9c7c;
+  --color-secondary-fg: #1a120e;
+
+  --color-accent: #f0bc4d;
+  --color-accent-fg: #1a1408;
+
+  --color-success: #66c27a;
+  --color-success-soft: #1a3322;
+  --color-success-fg: #bce8c5;
+
+  --color-warning: #f0b849;
+  --color-warning-soft: #382c12;
+  --color-warning-fg: #fae2ad;
+
+  --color-danger: #ef747b;
+  --color-danger-soft: #3d181c;
+  --color-danger-fg: #f9cdd0;
+
+  --text-primary: #f5f0e6;
+  --text-secondary: #c4bba9;
+  --border-color: #363c5e;
+
+  --weave-opacity: 0.05;
+  --ring-focus: #f0bc4d;
+}
+
+[data-contrast='high'] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f0ede6;
+  --text-primary: #000000;
+  --text-secondary: #222222;
+  --border-color: #1f1b16;
+  --color-primary: #17216b;
+  --color-primary-hover: #0e164d;
+  --color-secondary: #8c2e0b;
+  --color-success: #1b5e20;
+  --color-danger: #8e0000;
+  --weave-opacity: 0;
+}
+
+[data-theme='dark'][data-contrast='high'] {
+  --bg-canvas: #090a14;
+  --bg-surface: #0f1224;
+  --bg-surface-alt: #181c36;
+  --text-primary: #ffffff;
+  --text-secondary: #e8e4dc;
+  --border-color: #ffffff;
+  --color-primary: #a8b4ff;
+  --color-accent: #ffd56b;
+}
+
+[data-text-scale='large'] {
+  font-size: 118.75%;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    'Noto Sans',
+    'Noto Sans Devanagari',
+    'Noto Sans Tamil',
+    'Noto Sans Telugu',
+    'Noto Sans Kannada',
+    'Noto Sans Malayalam',
+    'Noto Sans Bengali',
+    'Noto Sans Gujarati',
+    'Noto Sans Oriya',
+    'Noto Nastaliq Urdu',
+    system-ui,
+    sans-serif;
+  line-height: 1.5;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-loom-weave {
+  background-color: var(--bg-canvas);
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%235C544A' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M0 8h32M0 24h32M8 0v32M24 0v32'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

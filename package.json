@@ -1,0 +1,17 @@
+{
+  "name": "artisanflow-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:ai": "python -m uvicorn main:app --app-dir ai-service --host 0.0.0.0 --port 8000 --reload",
+    "seed": "npm --prefix server run seed",
+    "smoke:atlas": "npm --prefix server run smoke:atlas",
+    "build": "npm --prefix server run build && npm --prefix apps/web run build",
+    "test:server": "npm --prefix server run test",
+    "test:web": "npm --prefix apps/web run test",
+    "test": "npm --prefix server run test && npm --prefix apps/web run test",
+    "lint": "npm --prefix apps/web run lint"
+  }
+}

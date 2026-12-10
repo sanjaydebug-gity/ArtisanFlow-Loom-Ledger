@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E6D8"/>
+      <stop offset="55%" stop-color="#EACCB3"/>
+      <stop offset="100%" stop-color="#D9A782"/>
+    </linearGradient>
+    <linearGradient id="clayMain" x1="0" y1="120" x2="0" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CF6A42"/>
+      <stop offset="55%" stop-color="#B5532E"/>
+      <stop offset="100%" stop-color="#7D3219"/>
+    </linearGradient>
+    <linearGradient id="clayWarm" x1="0" y1="170" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2875A"/>
+      <stop offset="100%" stop-color="#9A4121"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="340" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6A4329"/>
+      <stop offset="100%" stop-color="#452A18"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.22" cy="0.2" r="0.65">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF7E6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#sunGlow)"/>
+  <!-- Arched adobe kiln niche backdrop -->
+  <path d="M90 360V155C90 85 170 40 265 40C360 40 440 85 440 155V360H90Z" fill="#DFB895" opacity="0.55"/>
+  <path d="M510 355V195C510 140 565 105 630 105C695 105 750 140 750 195V355H510Z" fill="#DFB895" opacity="0.45"/>
+  <!-- Wooden workbench -->
+  <rect y="340" width="800" height="110" fill="url(#table)"/>
+  <line x1="0" y1="342" x2="800" y2="342" stroke="#8C5B39" stroke-width="4"/>
+  <!-- Shadows -->
+  <ellipse cx="245" cy="368" rx="95" ry="18" fill="#2A160B" opacity="0.35"/>
+  <ellipse cx="470" cy="372" rx="115" ry="20" fill="#2A160B" opacity="0.38"/>
+  <ellipse cx="645" cy="362" rx="68" ry="14" fill="#2A160B" opacity="0.32"/>
+  <!-- Molela relief plaque -->
+  <rect x="165" y="135" width="160" height="215" rx="18" fill="#C46039" stroke="#8E3A1C" stroke-width="6"/>
+  <rect x="180" y="150" width="130" height="185" rx="12" fill="#D5784E"/>
+  <path d="M245 180C265 180 282 197 282 218C282 238 265 256 245 256C225 256 208 238 208 218C208 197 225 180 245 180Z" fill="#F4C794" opacity="0.7"/>
+  <path d="M202 285C216 258 274 258 288 285L294 316H196L202 285Z" fill="#9E4222"/>
+  <circle cx="245" cy="218" r="18" fill="#FFF2DC" opacity="0.75"/>
+  <!-- Tall amphora terracotta pot -->
+  <path d="M415 118H525L505 162C555 186 585 245 568 308C554 352 518 372 470 372C422 372 386 352 372 308C355 245 385 186 435 162L415 118Z" fill="url(#clayMain)"/>
+  <ellipse cx="470" cy="118" rx="56" ry="13" fill="#E3895D" stroke="#8E3A1C" stroke-width="3"/>
+  <ellipse cx="470" cy="118" rx="38" ry="7" fill="#5A2210"/>
+  <!-- Hand-painted white & ochre geometric collar motifs -->
+  <path d="M396 226Q470 248 544 226" stroke="#FBF7F0" stroke-width="4" stroke-linecap="round" opacity="0.88"/>
+  <path d="M385 246L408 262L432 246L456 262L480 246L504 262L528 246L553 262" stroke="#F3C776" stroke-width="3.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M382 288Q470 306 558 288" stroke="#FBF7F0" stroke-width="3" opacity="0.65"/>
+  <!-- Smaller round handi pot -->
+  <path d="M602 222H688L676 246C704 262 714 300 704 332C694 358 672 364 645 364C618 364 596 358 586 332C576 300 586 262 614 246L602 222Z" fill="url(#clayWarm)"/>
+  <ellipse cx="645" cy="222" rx="44" ry="10" fill="#EEA376" stroke="#8E3A1C" stroke-width="2.5"/>
+  <circle cx="645" cy="296" r="16" stroke="#FBF7F0" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.8"/>
+</svg>

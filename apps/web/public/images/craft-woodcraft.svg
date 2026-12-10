@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="studio" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF3E1"/>
+      <stop offset="60%" stop-color="#F0DCBA"/>
+      <stop offset="100%" stop-color="#E1C292"/>
+    </linearGradient>
+    <linearGradient id="woodTable" x1="0" y1="330" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A5A36"/>
+      <stop offset="100%" stop-color="#5B381E"/>
+    </linearGradient>
+    <linearGradient id="lacRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9453E"/>
+      <stop offset="100%" stop-color="#9A201D"/>
+    </linearGradient>
+    <linearGradient id="lacGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2BF42"/>
+      <stop offset="100%" stop-color="#C98A12"/>
+    </linearGradient>
+    <linearGradient id="lacIndigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4456C2"/>
+      <stop offset="100%" stop-color="#222C6F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#studio)"/>
+  <!-- Warm wooden bench -->
+  <rect y="330" width="800" height="120" fill="url(#woodTable)"/>
+  <line x1="0" y1="332" x2="800" y2="332" stroke="#AD784D" stroke-width="4"/>
+  <!-- Ground shadows -->
+  <ellipse cx="220" cy="364" rx="76" ry="15" fill="#2B190B" opacity="0.28"/>
+  <ellipse cx="420" cy="366" rx="92" ry="17" fill="#2B190B" opacity="0.3"/>
+  <ellipse cx="620" cy="360" rx="75" ry="14" fill="#2B190B" opacity="0.26"/>
+  <!-- Channapatna stacking lacquer tower (center-left) -->
+  <rect x="176" y="308" width="88" height="42" rx="18" fill="url(#lacIndigo)"/>
+  <rect x="184" y="268" width="72" height="40" rx="16" fill="url(#lacRed)"/>
+  <rect x="192" y="228" width="56" height="40" rx="14" fill="url(#lacGold)"/>
+  <rect x="200" y="190" width="40" height="38" rx="12" fill="#3D7A4A"/>
+  <circle cx="220" cy="166" r="24" fill="url(#lacRed)"/>
+  <circle cx="212" cy="162" r="4" fill="#FFF7E6"/>
+  <circle cx="228" cy="162" r="4" fill="#FFF7E6"/>
+  <path d="M212 172Q220 179 228 172" stroke="#FFF7E6" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Carved wooden elephant pull-toy (center) -->
+  <rect x="335" y="218" width="165" height="96" rx="44" fill="#7C4422"/>
+  <path d="M352 246C320 250 306 286 322 318C330 330 344 328 346 312C342 292 346 276 364 270Z" fill="#7C4422"/>
+  <ellipse cx="386" cy="252" rx="22" ry="30" fill="#9E5B31"/>
+  <rect x="358" y="294" width="32" height="58" rx="12" fill="#633519"/>
+  <rect x="444" y="294" width="32" height="58" rx="12" fill="#633519"/>
+  <!-- Decorative saddle blanket on elephant -->
+  <path d="M398 218H466V266C466 280 448 290 432 290C416 290 398 280 398 266V218Z" fill="url(#lacGold)"/>
+  <path d="M408 218H456V258C456 266 444 274 432 274C420 274 408 266 408 258V218Z" fill="url(#lacRed)"/>
+  <!-- Rolling wooden wheels -->
+  <circle cx="364" cy="356" r="22" fill="url(#lacIndigo)" stroke="#F2BF42" stroke-width="5"/>
+  <circle cx="476" cy="356" r="22" fill="url(#lacIndigo)" stroke="#F2BF42" stroke-width="5"/>
+  <!-- Traditional spinning tops & rosewood vessel (right) -->
+  <path d="M585 245C585 220 655 220 655 245C655 288 625 322 620 356C615 322 585 288 585 245Z" fill="url(#lacRed)"/>
+  <ellipse cx="620" cy="245" rx="35" ry="12" fill="url(#lacGold)"/>
+  <rect x="615" y="196" width="10" height="44" rx="5" fill="#5B381E"/>
+  <path d="M666 286C666 268 714 268 714 286C714 314 694 338 690 360C686 338 666 314 666 286Z" fill="#3D7A4A"/>
+  <ellipse cx="690" cy="286" rx="24" ry="8" fill="url(#lacGold)"/>
+</svg>

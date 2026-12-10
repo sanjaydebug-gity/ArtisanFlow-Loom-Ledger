@@ -1,0 +1,107 @@
+@import './design-system/tokens.css';
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes af-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(1.42) rotate(-6deg);
+  }
+  58% {
+    transform: scale(0.88) rotate(4deg);
+  }
+  82% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes af-heart-burst {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+@keyframes af-double-tap-heart {
+  0% {
+    transform: scale(0.35) rotate(-10deg);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1.25) rotate(4deg);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.05) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.35) translateY(-10px);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .touch-target {
+    @apply min-h-[48px] min-w-[48px];
+  }
+  .field-target {
+    @apply min-h-[64px] min-w-[64px];
+  }
+  .af-press {
+    @apply transition-transform duration-150 ease-out active:scale-[0.96];
+  }
+  .af-card-interactive {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms ease;
+  }
+  .af-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(31, 27, 22, 0.14);
+  }
+  .af-card-interactive:active {
+    transform: translateY(0) scale(0.99);
+  }
+  .af-img-zoom {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .af-img-zoom {
+    transform: scale(1.055);
+  }
+  .af-heart-pop {
+    animation: af-heart-pop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .af-heart-burst {
+    animation: af-heart-burst 500ms ease-out forwards;
+  }
+  .af-double-tap-heart {
+    animation: af-double-tap-heart 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-heart-pop,
+  .af-heart-burst,
+  .af-double-tap-heart {
+    animation: none !important;
+  }
+  .af-card-interactive:hover,
+  .af-card-interactive:active,
+  .group:hover .af-img-zoom {
+    transform: none !important;
+  }
+}
