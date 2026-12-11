@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|icons/|images/|locales/|mockServiceWorker\\.js|sw\\.js|workbox-.*|manifest\\.webmanifest).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -45,11 +45,25 @@ export function maskMongoUri(uri: string): string {
   return uri.replace(/(mongodb(?:\+srv)?:\/\/)([^@]+)@/, '$1***:***@');
 }
 
-/** Shared auth cookie options supporting both local dev and Render production hosting. */
-export function getAuthCookieOptions(maxAgeMs: number, httpOnly = true) {
+/** Shared auth cookie options supporting both local dev and cross-site Vercel/Render production hosting. */
+export function getAuthCookieOptions(
+  maxAgeMs: number,
+  httpOnly = true,
+  req?: { headers?: { origin?: string; host?: string } },
+) {
   const env = getEnv();
   const isProd = env.NODE_ENV === 'production';
-  const sameSite = env.COOKIE_SAMESITE ?? (isProd ? 'lax' : 'strict');
+  const origin = req?.headers?.origin;
+  const host = req?.headers?.host;
+  let isCrossOriginHttps = false;
+  if (origin && host && origin.startsWith('https://')) {
+    try {
+      isCrossOriginHttps = new URL(origin).host !== host;
+    } catch {
+      isCrossOriginHttps = false;
+    }
+  }
+  const sameSite = env.COOKIE_SAMESITE ?? (isProd ? (isCrossOriginHttps ? 'none' : 'lax') : 'strict');
   return {
     httpOnly,
     secure: isProd || sameSite === 'none',
@@ -59,7 +73,7 @@ export function getAuthCookieOptions(maxAgeMs: number, httpOnly = true) {
   } as const;
 }
 
-/** Determine whether a request Origin is permitted by CLIENT_ORIGIN, RENDER_EXTERNAL_URL, or localhost in dev. */
+/** Determine whether a request Origin is permitted by CLIENT_ORIGIN, RENDER_EXTERNAL_URL, Vercel domain, or localhost in dev. */
 export function isCorsOriginAllowed(origin: string | undefined): boolean {
   if (!origin) return true;
   const env = getEnv();
@@ -68,6 +82,10 @@ export function isCorsOriginAllowed(origin: string | undefined): boolean {
     env.RENDER_EXTERNAL_URL.trim(),
   ].filter(Boolean);
   if (configured.includes(origin)) return true;
+  // Allow Vercel production and preview deployments for ArtisanFlow
+  if (/^https:\/\/artisan[-a-z0-9]*\.vercel\.app$/i.test(origin)) {
+    return true;
+  }
   if (env.NODE_ENV !== 'production') {
     return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
   }

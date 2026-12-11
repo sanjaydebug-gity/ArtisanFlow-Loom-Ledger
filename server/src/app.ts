@@ -61,13 +61,13 @@ export function createApp() {
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     }),
   );
-  app.use(
-    cors({
-      origin: corsOriginCallback,
-      credentials: true,
-      allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-CSRF-Token', 'X-Simulate-Failure'],
-    }),
-  );
+  const corsOptions = {
+    origin: corsOriginCallback,
+    credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-CSRF-Token', 'X-Simulate-Failure'],
+  };
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
   app.use(compression());
   app.use(cookieParser());
   app.use(express.json({ limit: '1mb' }));

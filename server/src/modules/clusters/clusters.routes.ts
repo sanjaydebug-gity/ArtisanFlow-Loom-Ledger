@@ -101,7 +101,7 @@ clustersRouter.post(
         impersonatorId: req.user!.impersonatorId,
         sessionId: req.user!.sessionId,
       });
-      res.cookie('af_access', newAccess, getAuthCookieOptions(15 * 60 * 1000, true));
+      res.cookie('af_access', newAccess, getAuthCookieOptions(15 * 60 * 1000, true, req));
 
       return sendSuccess(res, created.toObject(), undefined, 201);
     } catch (err) {

@@ -30,9 +30,10 @@ import { DEFAULT_ROLE_PERMISSIONS } from '../../middleware/rbac.js';
 export const authRouter = Router();
 
 function setAuthCookies(res: Response, accessToken: string, refreshToken: string) {
-  res.cookie('af_access', accessToken, getAuthCookieOptions(15 * 60 * 1000, true));
-  res.cookie('af_refresh', refreshToken, getAuthCookieOptions(30 * 24 * 60 * 60 * 1000, true));
-  res.cookie('af_csrf', crypto.randomBytes(16).toString('hex'), getAuthCookieOptions(30 * 24 * 60 * 60 * 1000, false));
+  const reqCtx = res.req;
+  res.cookie('af_access', accessToken, getAuthCookieOptions(15 * 60 * 1000, true, reqCtx));
+  res.cookie('af_refresh', refreshToken, getAuthCookieOptions(30 * 24 * 60 * 60 * 1000, true, reqCtx));
+  res.cookie('af_csrf', crypto.randomBytes(16).toString('hex'), getAuthCookieOptions(30 * 24 * 60 * 60 * 1000, false, reqCtx));
 }
 
 async function issueSessionAndCookies(
@@ -509,15 +510,19 @@ authRouter.post('/logout', requireAuth, async (req, res) => {
   if (req.user?.sessionId) {
     await SessionModel.updateOne({ id: req.user.sessionId }, { $set: { revoked: true } });
   }
-  res.clearCookie('af_access');
-  res.clearCookie('af_refresh');
+  const clearOpts = getAuthCookieOptions(0, true, req);
+  res.clearCookie('af_access', clearOpts);
+  res.clearCookie('af_refresh', clearOpts);
+  res.clearCookie('af_csrf', getAuthCookieOptions(0, false, req));
   return sendSuccess(res, { loggedOut: true });
 });
 
 authRouter.post('/logout-all', requireAuth, async (req, res) => {
   await SessionModel.updateMany({ userId: req.user!.id }, { $set: { revoked: true } });
-  res.clearCookie('af_access');
-  res.clearCookie('af_refresh');
+  const clearOpts = getAuthCookieOptions(0, true, req);
+  res.clearCookie('af_access', clearOpts);
+  res.clearCookie('af_refresh', clearOpts);
+  res.clearCookie('af_csrf', getAuthCookieOptions(0, false, req));
   return sendSuccess(res, { loggedOutAll: true });
 });
 
