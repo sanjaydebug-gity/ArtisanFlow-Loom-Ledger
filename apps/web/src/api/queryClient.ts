@@ -1,5 +1,6 @@
 import { MutationCache, QueryClient } from '@tanstack/react-query';
 import { ApiClientError } from './client';
+import { registerSessionResetListener } from '@/stores/authStore';
 import { toastError } from '@/design-system/Toast';
 
 export const queryClient = new QueryClient({
@@ -24,4 +25,8 @@ export const queryClient = new QueryClient({
       refetchOnWindowFocus: false,
     },
   },
+});
+
+registerSessionResetListener(() => {
+  queryClient.clear();
 });

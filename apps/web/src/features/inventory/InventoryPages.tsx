@@ -47,12 +47,17 @@ export function InventoryOverviewPage() {
       }>(`/stock/summary?clusterId=${clusterId}`),
   });
 
+  const effectiveMaterialId =
+    materialsQuery.data?.some((m) => m.id === moveMaterialId)
+      ? moveMaterialId
+      : (materialsQuery.data?.[0]?.id ?? moveMaterialId);
+
   const movementMutation = useMutation({
     mutationFn: () =>
       apiRequest<RawMaterial>('/stock-movements', {
         method: 'POST',
         offlineEntityType: 'stock_movement',
-        body: { materialId: moveMaterialId, type: moveType, qty: Number(moveQty) },
+        body: { materialId: effectiveMaterialId, type: moveType, qty: Number(moveQty) },
       }),
     onSuccess: (updated) => {
       toastSuccess('Stock movement recorded', `${updated.name}: ${updated.stockQty} ${updated.unit}`);
@@ -156,7 +161,10 @@ export function InventoryOverviewPage() {
       {summaryQuery.isLoading ? (
         <SkeletonCardGrid count={4} />
       ) : summaryQuery.isError ? (
-        <ErrorState onRetry={() => void summaryQuery.refetch()} />
+        <ErrorState
+          message={summaryQuery.error instanceof Error ? summaryQuery.error.message : undefined}
+          onRetry={() => void summaryQuery.refetch()}
+        />
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
@@ -195,6 +203,7 @@ export function InventoryOverviewPage() {
         columns={columns as unknown as ColumnDef<Record<string, unknown>, unknown>[]}
         isLoading={materialsQuery.isLoading}
         isError={materialsQuery.isError}
+        errorMessage={materialsQuery.error instanceof Error ? materialsQuery.error.message : undefined}
         onRetry={() => void materialsQuery.refetch()}
         searchPlaceholder="Search yarn, clay, dyes, bins..."
         exportFilename="artisanflow-inventory"
@@ -219,7 +228,7 @@ export function InventoryOverviewPage() {
         <div className="space-y-4">
           <Select
             label="Material"
-            value={moveMaterialId}
+            value={effectiveMaterialId}
             onChange={(e) => setMoveMaterialId(e.target.value)}
           >
             {(materialsQuery.data ?? []).map((m) => (

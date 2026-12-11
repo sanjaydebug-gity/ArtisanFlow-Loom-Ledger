@@ -29,6 +29,7 @@ export interface DataTableProps<TData extends Record<string, unknown>> {
   searchPlaceholder?: string;
   isLoading?: boolean;
   isError?: boolean;
+  errorMessage?: string;
   onRetry?: () => void;
   emptyTitle?: string;
   emptyDescription?: string;
@@ -49,6 +50,7 @@ export function DataTable<TData extends Record<string, unknown>>({
   searchPlaceholder = 'Search...',
   isLoading = false,
   isError = false,
+  errorMessage,
   onRetry,
   emptyTitle = 'No matching records',
   emptyDescription = 'Try clearing your search or filters, or create a new record.',
@@ -110,7 +112,7 @@ export function DataTable<TData extends Record<string, unknown>>({
   );
 
   if (isLoading) return <SkeletonTable rows={6} />;
-  if (isError) return <ErrorState onRetry={onRetry} />;
+  if (isError) return <ErrorState message={errorMessage} onRetry={onRetry} />;
 
   return (
     <div className="space-y-3">

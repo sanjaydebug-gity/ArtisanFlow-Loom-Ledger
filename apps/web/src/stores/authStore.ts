@@ -24,18 +24,27 @@ export interface ImpersonationSession {
 interface AuthState {
   user: AuthUser | null;
   isAuthenticated: boolean;
+  sessionNeedsValidation: boolean;
   pending2FAUser: AuthUser | null;
   impersonation: ImpersonationSession | null;
   lastActivityAt: number;
   sessionWarningOpen: boolean;
 
   setSession: (user: AuthUser) => void;
+  markSessionValidated: (user?: AuthUser) => void;
   setPending2FA: (user: AuthUser | null) => void;
   clearSession: () => void;
   startImpersonation: (targetUser: AuthUser) => void;
   stopImpersonation: () => void;
   touchActivity: () => void;
   setSessionWarningOpen: (open: boolean) => void;
+}
+
+const sessionResetListeners = new Set<() => void>();
+
+export function registerSessionResetListener(listener: () => void): () => void {
+  sessionResetListeners.add(listener);
+  return () => sessionResetListeners.delete(listener);
 }
 
 const SESSION_KEY = 'artisanflow_active_profile';
@@ -69,6 +78,7 @@ const initialUser = loadSessionProfile();
 export const useAuthStore = create<AuthState>((set, get) => ({
   user: initialUser,
   isAuthenticated: Boolean(initialUser),
+  sessionNeedsValidation: Boolean(initialUser),
   pending2FAUser: null,
   impersonation: null,
   lastActivityAt: Date.now(),
@@ -79,10 +89,20 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({
       user,
       isAuthenticated: true,
+      sessionNeedsValidation: false,
       pending2FAUser: null,
       lastActivityAt: Date.now(),
       sessionWarningOpen: false,
     });
+  },
+
+  markSessionValidated: (user) => {
+    if (user) saveSessionProfile(user);
+    set((s) => ({
+      user: user ?? s.user,
+      isAuthenticated: true,
+      sessionNeedsValidation: false,
+    }));
   },
 
   setPending2FA: (pending2FAUser) => set({ pending2FAUser }),
@@ -92,10 +112,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({
       user: null,
       isAuthenticated: false,
+      sessionNeedsValidation: false,
       pending2FAUser: null,
       impersonation: null,
       sessionWarningOpen: false,
     });
+    sessionResetListeners.forEach((fn) => fn());
   },
 
   startImpersonation: (targetUser) => {

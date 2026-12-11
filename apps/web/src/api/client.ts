@@ -111,20 +111,25 @@ export async function apiRequest<T>(
     headers['X-Simulate-Failure'] = '1';
   }
 
-  try {
-    const response = await fetch(url, {
+  const doFetch = () =>
+    fetch(url, {
       method,
       credentials: 'include',
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     });
 
+  try {
+    let response = await doFetch();
+
     if (response.status === 401 && !options._retriedAfterRefresh && !path.startsWith('/auth/')) {
       const refreshed = await refreshSessionSingleFlight();
       if (refreshed) {
-        return apiRequest<T>(path, { ...options, _retriedAfterRefresh: true });
+        response = await doFetch();
       }
-      useAuthStore.getState().clearSession();
+      if (response.status === 401) {
+        useAuthStore.getState().clearSession();
+      }
     }
 
     const json = (await response.json()) as ApiEnvelope<T>;
@@ -181,12 +186,24 @@ export async function apiRequestWithMeta<T>(
     headers['X-Simulate-Failure'] = '1';
   }
 
-  const response = await fetch(url, {
-    method,
-    credentials: 'include',
-    headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-  });
+  const doFetch = () =>
+    fetch(url, {
+      method,
+      credentials: 'include',
+      headers,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
+
+  let response = await doFetch();
+  if (response.status === 401 && !options._retriedAfterRefresh && !path.startsWith('/auth/')) {
+    const refreshed = await refreshSessionSingleFlight();
+    if (refreshed) {
+      response = await doFetch();
+    }
+    if (response.status === 401) {
+      useAuthStore.getState().clearSession();
+    }
+  }
 
   const json = (await response.json()) as ApiEnvelope<T>;
   if (!response.ok || !json.success) {

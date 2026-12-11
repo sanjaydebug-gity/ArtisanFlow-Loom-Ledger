@@ -131,8 +131,17 @@ export function DashboardPage() {
     queryFn: () => apiRequest<Cluster[]>('/clusters'),
   });
 
+  const dashQueryKey = [
+    'dashboard',
+    role,
+    activeClusterId,
+    dateRange,
+    dateRange === 'custom' ? customFrom : '',
+    dateRange === 'custom' ? customTo : '',
+  ] as const;
+
   const dashQuery = useQuery({
-    queryKey: ['dashboard', role, activeClusterId, dateRange, dateRange === 'custom' ? customFrom : '', dateRange === 'custom' ? customTo : ''],
+    queryKey: dashQueryKey,
     queryFn: () => {
       const qs = new URLSearchParams({ clusterId: activeClusterId, range: dateRange });
       if (dateRange === 'custom' && customFrom) qs.set('from', customFrom);
@@ -161,16 +170,15 @@ export function DashboardPage() {
     mutationFn: ({ id, status }: { id: string; status: 'pending' | 'accepted' | 'overridden'; title?: string }) =>
       apiRequest(`/ai/anomalies/${id}/feedback`, { method: 'PATCH', body: { status } }),
     onMutate: async ({ id, status }) => {
-      const qKey = ['dashboard', role, activeClusterId, dateRange];
-      await queryClient.cancelQueries({ queryKey: qKey });
-      const prev = queryClient.getQueryData<{ kpis: unknown; aiInsights: AiInsight[] }>(qKey);
+      await queryClient.cancelQueries({ queryKey: dashQueryKey });
+      const prev = queryClient.getQueryData<{ kpis: unknown; aiInsights: AiInsight[] }>(dashQueryKey);
       if (prev) {
-        queryClient.setQueryData(qKey, {
+        queryClient.setQueryData(dashQueryKey, {
           ...prev,
           aiInsights: prev.aiInsights.map((item) => (item.id === id ? { ...item, status } : item)),
         });
       }
-      return { prev, qKey };
+      return { prev, qKey: dashQueryKey };
     },
     onError: (err, _vars, ctx) => {
       if (ctx?.prev) queryClient.setQueryData(ctx.qKey, ctx.prev);

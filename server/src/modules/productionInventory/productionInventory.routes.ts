@@ -23,7 +23,7 @@ import {
   WorkOrderModel,
 } from '../../db/models/index.js';
 import { requireAuth } from '../../middleware/auth.js';
-import { requirePermission } from '../../middleware/rbac.js';
+import { requireAnyPermission, requirePermission } from '../../middleware/rbac.js';
 import { assertRecordClusterAccess, buildClusterQuery, clusterScope } from '../../middleware/clusterScope.js';
 import { idempotency } from '../../middleware/idempotency.js';
 import { validate } from '../../middleware/validate.js';
@@ -297,7 +297,7 @@ productionInventoryRouter.get('/workflows', requireAuth, clusterScope, async (re
   return sendSuccess(res, await WorkflowModel.find(buildClusterQuery(req)).lean());
 });
 
-productionInventoryRouter.get('/work-orders', requireAuth, clusterScope, requirePermission('production:read'), async (req, res) => {
+productionInventoryRouter.get('/work-orders', requireAuth, clusterScope, requireAnyPermission(['production:read', 'worklogs:create']), async (req, res) => {
   const rows = await WorkOrderModel.find(buildClusterQuery(req)).sort({ createdAt: -1 }).lean();
   return sendSuccess(res, rows.map(serializeWorkOrder));
 });

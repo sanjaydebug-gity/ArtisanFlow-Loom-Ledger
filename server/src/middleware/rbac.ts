@@ -38,7 +38,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<string, string[]> = {
     'reports:export', 'pii:reveal', 'ai:read', 'notifications:read', 'support:read',
   ],
   artisan: [
-    'dashboards:read', 'attendance:checkin', 'attendance:read', 'worklogs:create', 'worklogs:read',
+    'dashboards:read', 'production:read', 'attendance:checkin', 'attendance:read', 'worklogs:create', 'worklogs:read',
     'payroll:read', 'training:read', 'notifications:read', 'ai:read', 'support:read',
   ],
   buyer: [
@@ -71,21 +71,26 @@ export async function checkRoleHasPermission(role: string, permission: string): 
   return false;
 }
 
-export function requirePermission(permission: string) {
+export function requireAnyPermission(permissions: string[]) {
   return async (req: Request, _res: Response, next: NextFunction) => {
     if (!req.user) {
       return next(new AppError('UNAUTHENTICATED', 'Authentication required', 401));
     }
-    const allowed = await checkRoleHasPermission(req.user.role, permission);
-    if (!allowed) {
-      return next(
-        new AppError(
-          'FORBIDDEN',
-          `Role '${req.user.role}' lacks required permission '${permission}'`,
-          403,
-        ),
-      );
+    for (const perm of permissions) {
+      if (await checkRoleHasPermission(req.user.role, perm)) {
+        return next();
+      }
     }
-    return next();
+    return next(
+      new AppError(
+        'FORBIDDEN',
+        `Role '${req.user.role}' lacks required permissions (${permissions.join(' or ')})`,
+        403,
+      ),
+    );
   };
+}
+
+export function requirePermission(permission: string) {
+  return requireAnyPermission([permission]);
 }

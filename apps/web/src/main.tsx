@@ -16,6 +16,19 @@ async function bootstrap() {
       onUnhandledRequest: 'bypass',
       serviceWorker: { url: '/mockServiceWorker.js' },
     });
+  } else if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloading || sessionStorage.getItem('af_sw_reloaded')) return;
+      reloading = true;
+      sessionStorage.setItem('af_sw_reloaded', '1');
+      window.location.reload();
+    });
+    window.setTimeout(() => sessionStorage.removeItem('af_sw_reloaded'), 10_000);
+    window.addEventListener('vite:preloadError', () => window.location.reload());
+    void navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => Promise.all(regs.map((r) => (navigator.onLine ? r.update().catch(() => undefined) : undefined))));
   }
 
   createRoot(document.getElementById('root')!).render(
