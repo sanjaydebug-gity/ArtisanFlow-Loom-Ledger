@@ -26,7 +26,7 @@ export function getApiBaseUrl(): string {
   const mode =
     import.meta.env.MODE === 'test' ? 'mock' : import.meta.env.VITE_API_MODE || defaultMode;
   if (mode === 'live') {
-    const raw = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/+$/, '');
+    const raw = (import.meta.env.VITE_API_BASE_URL || '/api/v1').trim().replace(/\/+$/, '');
     if (!raw || raw === '/api/v1') return '/api/v1';
     return raw.endsWith('/api/v1') ? raw : `${raw}/api/v1`;
   }
