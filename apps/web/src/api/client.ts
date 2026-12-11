@@ -1,4 +1,5 @@
 import { useOfflineStore, type OfflineEntityType } from '@/stores/offlineStore';
+import { useAuthStore } from '@/stores/authStore';
 import { createClientUuid, queueFieldMutation } from '@/offline/syncEngine';
 import type { ApiEnvelope } from './types';
 
@@ -26,6 +27,10 @@ export function getApiBaseUrl(): string {
   const mode =
     import.meta.env.MODE === 'test' ? 'mock' : import.meta.env.VITE_API_MODE || defaultMode;
   if (mode === 'live') {
+    // Route through Vercel's same-origin /api/v1 proxy so httpOnly cookies stay first-party
+    if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+      return '/api/v1';
+    }
     const raw = (import.meta.env.VITE_API_BASE_URL || '/api/v1').trim().replace(/\/+$/, '');
     if (!raw || raw === '/api/v1') return '/api/v1';
     return raw.endsWith('/api/v1') ? raw : `${raw}/api/v1`;
@@ -119,6 +124,7 @@ export async function apiRequest<T>(
       if (refreshed) {
         return apiRequest<T>(path, { ...options, _retriedAfterRefresh: true });
       }
+      useAuthStore.getState().clearSession();
     }
 
     const json = (await response.json()) as ApiEnvelope<T>;
